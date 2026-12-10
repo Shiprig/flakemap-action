@@ -1,0 +1,25 @@
+name: "Flakemap — Flaky Test Detector"
+description: "Upload JUnit XML from Vitest, Jest, or Playwright via GitHub OIDC, score flaky tests, and comment on PRs."
+author: "Shiprig"
+branding:
+  icon: "activity"
+  color: "blue"
+inputs:
+  report-path:
+    description: "Glob pattern to JUnit XML test report files"
+    required: true
+  api-url:
+    description: "Flakemap ingest API base URL"
+    required: false
+    default: "https://flakemap-api.shiprig.workers.dev"
+  comment-on-pr:
+    description: "Post or update a PR comment summarizing flaky vs new failures"
+    required: false
+    default: "true"
+  fail-on-error:
+    description: "Fail the workflow step if Flakemap upload fails"
+    required: false
+    default: "false"
+runs:
+  using: "node20"
+  main: "dist/index.js"
